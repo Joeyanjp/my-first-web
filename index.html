@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的超能力网页</title>
+    <style>
+        /* 1. 这里是 CSS 装修：给网页穿上好看的衣服 */
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            text-align: center;
+            /* 居中对齐 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            /* 渐变色背景（也可以换成图片） */
+            background: linear-gradient(135deg, #74abe2, #557cba);
+            transition: background 0.5s ease; /* 让背景颜色变化时有丝滑的过渡动画 */
+        }
+
+        /* 专门给中间的内容加个好看的半透明卡片 */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #7f8c8d;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* 按钮悬停和点击时的酷炫动画 */
+        button {
+            padding: 15px 32px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        /* 当鼠标悬停在按钮上时 */
+        button:hover {
+            transform: scale(1.05); /* 按钮微微变大 */
+            background-color: #2c3e50;
+        }
+        /* 当鼠标按住按钮时 */
+        button:active {
+            transform: scale(0.95); /* 按钮微微缩小 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>我的第二个网页：魔法卡片</h1>
+        <p>点击下方的魔法按钮，见证奇迹吧！</p>
+        <button onclick="changeMagic()">释放魔法</button>
+    </div>
+
+    <script>
+        function changeMagic() {
+            // 随机生成红、绿、蓝三个通道的数字 (0-255)
+            let r = Math.floor(Math.random() * 256);
+            let g = Math.floor(Math.random() * 256);
+            let b = Math.floor(Math.random() * 256);
+            
+            // 把随机颜色拼成网页认识的 rgb 格式
+            let randomColor = "rgb(" + r + "," + g + "," + b + ")";
+            
+            // 魔法核心：把网页的背景颜色改掉！
+            document.body.style.background = randomColor;
+        }
+    </script>
+
+</body>
+</html>
