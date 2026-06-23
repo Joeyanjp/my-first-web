@@ -2,89 +2,165 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>我的超能力网页</title>
+    <title>Joann and Chloe</title>
     <style>
-        /* 1. 这里是 CSS 装修：给网页穿上好看的衣服 */
+        /* 1. 全局样式：高科技深色调，完美衬托工程图纸 */
         body {
             font-family: 'Microsoft YaHei', sans-serif;
-            text-align: center;
-            /* 居中对齐 */
+            margin: 0;
+            padding: 20px;
+            background-color: #1a1e29;
+            color: #ffffff;
+            min-height: 100vh;
+            box-sizing: border-box;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
             margin: 0;
-            /* 渐变色背景（也可以换成图片） */
-            background: linear-gradient(135deg, #74abe2, #557cba);
-            transition: background 0.5s ease; /* 让背景颜色变化时有丝滑的过渡动画 */
+            font-size: 26px;
+            color: #00d2ff;
+            text-shadow: 0 0 10px rgba(0,210,255,0.5);
         }
 
-        /* 专门给中间的内容加个好看的半透明卡片 */
-        .card {
-            background: rgba(255, 255, 255, 0.85);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        /* 2. 核心：3列 x 2行 的网格布局 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 自动平分 3 列 */
+            gap: 20px; /* 窗口之间的间隙 */
+            flex: 1;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
         }
 
-        h1 {
-            color: #2c3e50;
+        /* 3. 独立窗口的样式（带入场动画和悬停发光效果） */
+        .window-box {
+            background: #242936;
+            border: 1px solid #3f475a;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: slideIn 0.8s ease-out both;
+        }
+
+        /* 鼠标悬停到窗口上时的酷炫效果 */
+        .window-box:hover {
+            transform: translateY(-5px);
+            border-color: #00d2ff;
+            box-shadow: 0 12px 25px rgba(0,210,255,0.2);
+        }
+
+        /* 窗口标题 */
+        .window-title {
+            font-size: 16px;
+            color: #a5b4fc;
             margin-bottom: 10px;
-        }
-
-        p {
-            color: #7f8c8d;
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        /* 按钮悬停和点击时的酷炫动画 */
-        button {
-            padding: 15px 32px;
-            background-color: #34495e;
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 18px;
             font-weight: bold;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: all 0.2s ease;
+            border-left: 4px solid #00d2ff;
+            padding-left: 8px;
         }
-        /* 当鼠标悬停在按钮上时 */
-        button:hover {
-            transform: scale(1.05); /* 按钮微微变大 */
-            background-color: #2c3e50;
+
+        /* 4. 图片承载区：保证图纸能完整显示 */
+        .window-content {
+            flex: 1;
+            background: #13161f;
+            border-radius: 6px;
+            overflow: hidden;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        /* 当鼠标按住按钮时 */
-        button:active {
-            transform: scale(0.95); /* 按钮微微缩小 */
+
+        /* 控制你的 01-06.jpg 图片 */
+        .window-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 关键：确保图纸等比例缩放，完整展示不被裁剪 */
+            background-color: #000; /* 图纸未填满的地方用黑色垫底 */
+        }
+
+        /* 6个窗口依次错开时间淡入的动画 */
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .window-box:nth-child(1) { animation-delay: 0.1s; }
+        .window-box:nth-child(2) { animation-delay: 0.2s; }
+        .window-box:nth-child(3) { animation-delay: 0.3s; }
+        .window-box:nth-child(4) { animation-delay: 0.4s; }
+        .window-box:nth-child(5) { animation-delay: 0.5s; }
+        .window-box:nth-child(6) { animation-delay: 0.6s; }
+
+        /* 手机端自动变成单列排版 */
+        @media (max-width: 900px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h1>我的第二个网页：魔法卡片</h1>
-        <p>点击下方的魔法按钮，见证奇迹吧！</p>
-        <button onclick="changeMagic()">释放魔法</button>
-    </div>
+    <header>
+        <h1>Joann and Chloe</h1>
+    </header>
 
-    <script>
-        function changeMagic() {
-            // 随机生成红、绿、蓝三个通道的数字 (0-255)
-            let r = Math.floor(Math.random() * 256);
-            let g = Math.floor(Math.random() * 256);
-            let b = Math.floor(Math.random() * 256);
-            
-            // 把随机颜色拼成网页认识的 rgb 格式
-            let randomColor = "rgb(" + r + "," + g + "," + b + ")";
-            
-            // 魔法核心：把网页的背景颜色改掉！
-            document.body.style.background = randomColor;
-        }
-    </script>
+    <div class="grid-container">
+
+        <div class="window-box">
+            <div class="window-title">Chloe 1</div>
+            <div class="window-content">
+                <img src="01.jpg" alt="图纸 01">
+            </div>
+        </div>
+
+        <div class="window-box">
+            <div class="window-title">Chloe 2</div>
+            <div class="window-content">
+                <img src="02.jpg" alt="图纸 02">
+            </div>
+        </div>
+
+        <div class="window-box">
+            <div class="window-title">Chloe 3</div>
+            <div class="window-content">
+                <img src="03.jpg" alt="图纸 03">
+            </div>
+        </div>
+
+        <div class="window-box">
+            <div class="window-title">Joann 4</div>
+            <div class="window-content">
+                <img src="04.jpg" alt="图纸 04">
+            </div>
+        </div>
+
+        <div class="window-box">
+            <div class="window-title">Joann 5</div>
+            <div class="window-content">
+                <img src="05.jpg" alt="图纸 05">
+            </div>
+        </div>
+
+        <div class="window-box">
+            <div class="window-title">Joann 6</div>
+            <div class="window-content">
+                <img src="06.jpg" alt="图纸 06">
+            </div>
+        </div>
+
+    </div>
 
 </body>
 </html>
